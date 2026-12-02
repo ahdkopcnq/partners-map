@@ -79,3 +79,18 @@
 .popup--decilo{background:#fffdf7;color:var(--ink)}
 .popup--decilo .popup-close{background:#fffdf7!important}
 .card--decilo .address,.popup--decilo .address{color:#626265}
+
+/* V9 : boutons mobiles sur une seule ligne, EN / FR / NL. */
+
+@media(max-width:760px){
+ .card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .card-actions a{width:100%;min-width:0;min-height:44px;padding:10px 4px;gap:4px;font-size:12px;line-height:20px;white-space:nowrap;justify-content:center}
+ .card-actions a svg{display:block;width:12px;height:12px;flex-shrink:0}
+
+}
+@media(max-width:359px){
+ .card-actions{gap:4px}
+ .card-actions a{font-size:11px;padding:10px 3px;gap:0}
+ .card-actions a svg{display:none}
+}
+
