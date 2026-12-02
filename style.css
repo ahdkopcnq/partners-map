@@ -72,3 +72,10 @@
 .pac-item{padding:9px 12px;line-height:24px;font-family:inherit;color:var(--muted)}
 .pac-item-query{font-family:inherit;color:var(--ink)}
 @media(max-width:760px){.input-wrap #searchInput{font-size:16px}}
+
+/* V8 — proposition 2 : uniquement la ligne decilo / Production site. */
+.card--decilo{background:#fffdf7;color:var(--ink);border-radius:8px;box-shadow:inset 4px 0 0 #b98a2d,inset 0 0 0 1px #e6d3a9;padding-left:16px;padding-right:16px}
+#map .gm-style-iw-c:has(.popup--decilo){background:#fffdf7;box-shadow:inset 4px 0 0 #b98a2d,inset 0 0 0 1px #e6d3a9,0 2px 7px rgba(0,0,0,.2)}
+.popup--decilo{background:#fffdf7;color:var(--ink)}
+.popup--decilo .popup-close{background:#fffdf7!important}
+.card--decilo .address,.popup--decilo .address{color:#626265}
