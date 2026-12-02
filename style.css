@@ -55,3 +55,6 @@
  .popup{padding:16px 8px;gap:12px}
  .card{padding-top:18px;padding-bottom:18px}
 }
+
+/* Odoo supplies the language: hide redundant selector inside iframes. */
+.decilo-embedded .topline nav{display:none}
