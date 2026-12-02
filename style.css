@@ -133,13 +133,13 @@ h1{font-size:44px;line-height:1.12;letter-spacing:-.025em;font-weight:700;margin
 }
 @media(max-width:359px){.card-actions{gap:4px}.card-actions a{font-size:11px;gap:0}.card-actions a svg{display:none}}
 
-/* Hauteur ordinateur : environ 2,5 centres visibles */
-@media (min-width: 1001px) {
-  .sidebar {
-    max-height: 920px;
-  }
-
-  .map-wrap {
-    height: 920px;
-  }
+/* Contact assistance, immediately after the introduction. */
+#intro{margin-bottom:12px}
+#partner-help{margin:0 0 24px;font-size:16px;line-height:1.65;color:var(--ink)}
+#partner-help a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+#partner-help a:hover{text-decoration-thickness:2px}
+#partner-help a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(min-width:1001px){
+ .sidebar{max-height:calc(920px + var(--contact-extra-height,0px))}
+ .map-wrap{height:calc(920px + var(--contact-extra-height,0px))}
 }

@@ -15,6 +15,26 @@ const requested=(new URLSearchParams(location.search).get('lang')||navigator.lan
 const lang=translations[requested]?requested:'en',t=translations[lang],$=id=>document.getElementById(id);
 document.documentElement.lang=lang;
 document.title=t.eyebrow+' — decilo';
+
+// Navigate the parent Odoo page, never GitHub or the inside of the iframe.
+const partnerHelp={
+ en:{text:'No partner centre near you?',link:'Contact us.'},
+ fr:{text:'Pas de centre partenaire près de chez vous ?',link:'Contactez-nous.'},
+ nl:{text:'Geen partnercentrum bij u in de buurt?',link:'Neem contact met ons op.'}
+};
+$('partner-help-text').textContent=partnerHelp[lang].text;
+$('partner-help-link').textContent=partnerHelp[lang].link;
+// Fixed Odoo destination with the currently displayed language.
+$('partner-help-link').href='https://decilo.odoo.com/'+lang+'/contact';
+function fitContactHelp(){
+ const help=$('partner-help');
+ const extra=Math.ceil(help.getBoundingClientRect().height+12);
+ document.querySelector('.locator').style.setProperty('--contact-extra-height',extra+'px');
+}
+fitContactHelp();
+window.addEventListener('resize',fitContactHelp,{passive:true});
+document.fonts?.ready.then(fitContactHelp);
+
 for(const [id,key] of Object.entries({eyebrow:'eyebrow',title:'title',intro:'intro',searchLabel:'label',searchBtn:'search',geoBtn:'geo',resetBtn:'reset'})) $(id).textContent=t[key];
 $('searchInput').placeholder=t.label;$('clearBtn').setAttribute('aria-label',t.reset);
 document.querySelector(`nav a[href="?lang=${lang}"]`).setAttribute('aria-current','page');
