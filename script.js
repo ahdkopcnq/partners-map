@@ -54,7 +54,7 @@ function renderList(data){
  data.forEach(p=>{
   const index=markerData.indexOf(p);
   const card=document.createElement('article');card.className=isProductionSite(p)?'card card--decilo':'card';card.innerHTML=cardBody(p);
-  if(map){const btn=document.createElement('button');btn.className='text-btn show-map';btn.textContent=t.show;btn.addEventListener('click',()=>{openPartner(index);if(matchMedia('(max-width:760px)').matches)$('map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});card.append(btn);}
+  if(map){const btn=document.createElement('button');btn.className='text-btn show-map';btn.textContent=t.show;btn.addEventListener('click',()=>{openPartner(index);if(matchMedia('(max-width:1000px)').matches)$('map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});card.append(btn);}
   $('list').append(card);
  });
  if(!data.length&&markerData.length){const message=document.createElement('p');message.className='address';message.textContent=zoneEmpty[lang];$('list').append(message);}
@@ -199,7 +199,7 @@ document.fonts?.ready.then(scheduleCardSizing);
 let lastEmbedHeight=0;
 function reportEmbedHeight(){
  if(window.parent===window)return;
- const height=matchMedia('(max-width:760px)').matches?Math.ceil(document.querySelector('.locator').getBoundingClientRect().height):850;
+ const height=Math.ceil(document.querySelector('.locator').getBoundingClientRect().height);
  if(height!==lastEmbedHeight){lastEmbedHeight=height;window.parent.postMessage({type:'decilo-partners-height',height},'*');}
 }
 new ResizeObserver(reportEmbedHeight).observe(document.querySelector('.locator'));
