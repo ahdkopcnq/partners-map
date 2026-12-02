@@ -18,17 +18,19 @@ document.title=t.eyebrow+' — decilo';
 
 // Navigate the parent Odoo page, never GitHub or the inside of the iframe.
 const partnerHelp={
- en:{text:'No partner centre near you?',link:'Contact us.'},
- fr:{text:'Pas de centre partenaire près de chez vous ?',link:'Contactez-nous.'},
- nl:{text:'Geen partnercentrum bij u in de buurt?',link:'Neem contact met ons op.'}
+ en:{text:'No partner nearby?',link:'Contact us.'},
+ fr:{text:'Pas de partenaire à proximité ?',link:'Contactez-nous.'},
+ nl:{text:'Geen partner in de buurt?',link:'Neem contact op.'}
 };
 $('partner-help-text').textContent=partnerHelp[lang].text;
 $('partner-help-link').textContent=partnerHelp[lang].link;
 // Fixed Odoo destination with the currently displayed language.
 $('partner-help-link').href='https://decilo.odoo.com/'+lang+'/contact';
 function fitContactHelp(){
- const help=$('partner-help');
- const extra=Math.ceil(help.getBoundingClientRect().height+12);
+ const paragraph=document.querySelector('.partner-introduction');
+ const introduction=$('intro');
+ const introHeight=introduction.getBoundingClientRect().height;
+ const extra=Math.max(0,Math.ceil(paragraph.getBoundingClientRect().height-introHeight));
  document.querySelector('.locator').style.setProperty('--contact-extra-height',extra+'px');
 }
 fitContactHelp();

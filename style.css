@@ -143,3 +143,11 @@ h1{font-size:44px;line-height:1.12;letter-spacing:-.025em;font-weight:700;margin
  .sidebar{max-height:calc(920px + var(--contact-extra-height,0px))}
  .map-wrap{height:calc(920px + var(--contact-extra-height,0px))}
 }
+
+/* V14 — short trilingual assistance, inline after the introduction. */
+.partner-introduction{margin:0 0 24px;font:400 16px/1.65 'DM Sans',Arial,sans-serif;color:#1d1d1f}
+.partner-introduction #intro{display:inline;margin:0;font:inherit;color:inherit}
+.partner-introduction #partner-help{display:inline;margin:0;font:inherit;color:inherit}
+.partner-introduction #partner-help a{color:#1d1d1f;font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(min-width:1001px){.partner-introduction #partner-help{white-space:nowrap}}
+@media(max-width:1000px){.partner-introduction #partner-help{white-space:normal}}
