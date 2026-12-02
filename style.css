@@ -132,3 +132,14 @@ h1{font-size:44px;line-height:1.12;letter-spacing:-.025em;font-weight:700;margin
  .card-actions a svg{display:block;width:12px;height:12px}
 }
 @media(max-width:359px){.card-actions{gap:4px}.card-actions a{font-size:11px;gap:0}.card-actions a svg{display:none}}
+
+/* Hauteur augmentée de 25 % sur ordinateur */
+@media (min-width: 1001px) {
+  .sidebar {
+    max-height: 800px;
+  }
+
+  .map-wrap {
+    height: 800px;
+  }
+}
